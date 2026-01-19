@@ -1,0 +1,222 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body{
+    background-color:rgb(252, 252, 126);
+    color: white;
+   
+}
+header nav{
+   background-color: maroon;
+   padding: 10px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   z-index: 1;
+}
+
+header nav h1{
+    font-size: 26px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+header nav form{
+    display: flex;
+    justify-content: center;
+}
+
+form input[type="text"]{
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+form input[type="text"],button[type="submit"]{
+    border: none;
+    font-size: 20px;
+    padding:10px;
+    border-radius: 5px;
+}
+
+button[type="submit"]{
+  background-color: coral;
+  color: whitesmoke;
+  font-weight: 100;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+button[type="submit"]:hover, .recipe button:hover, .recipe-close-btn:hover{
+    background-color:rgb(252, 113, 136);
+    color: black;
+}
+
+.recipe-container{
+   text-align: center;
+   margin-top: 10px;
+   color:black;
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+   grid-gap: 40px;
+   width: 80%;
+   margin:10px auto;
+   padding: 20px;
+   place-items: center;
+   
+}
+
+.recipe{
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    border-radius: 5px;
+    box-shadow:0px 5px 10px;
+    cursor: pointer;
+    max-width: 350px;
+    transition: transform 0.3s ease-in-out;
+}
+
+
+.recipe:hover{
+    transition: scale(1.02);
+}
+
+
+.recipe img{
+    height: 250px;
+}
+
+.recipe h3{
+
+ font-size:20px;
+ padding: 2px;
+ margin-block: 5px;
+}
+
+.recipe p{
+    font-size:20px;
+    margin: 2px 0;
+    font-family: cursive;
+}
+
+.recipe span{
+    font-weight: 600;
+}
+
+.recipe button {
+    font-size: 20px;
+   font-weight: 600;
+   padding: 10px;
+   border-radius: 5px;
+   cursor: pointer;
+   margin:15px 15px;
+   background-color:rgb(190, 255, 93);
+   color:rgb(38, 58, 9);
+   border: none;
+}
+
+.recipe button:hover{
+   background-color:rgb(165, 243, 10);
+   color:blue;
+}
+
+/*Recipe details */
+.recipe-details{
+   display: none;
+   position: fixed;
+   top: 50%;
+   left: 50%;
+   -webkit-transform:translate(-50%, -50%) ;
+   transform: translate(-50%, -50%);
+   background-color:rgb(226, 226, 10);
+   color: white;
+   border-radius: 12px;
+   width: 300px;
+   height: 300px;
+   font-size: 16px;
+   transition:all 0.5s ease-in-out ;
+   overflow-y: scroll;
+}
+
+.recipe-details-content{
+   padding: 30px;
+}
+
+.recipeName{
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: underline;
+    margin-bottom: 10px;
+}
+
+.ingredientList li{
+    margin-top: 10px;
+    margin-left: -20px;
+
+}
+
+.recipeInstructions p{
+    line-height: 30px;
+    white-space: pre-line;
+}
+
+.recipeName, .ingredientList,
+.recipeInstructions{
+    margin-bottom: 20px;
+}
+.recipe-close-btn{
+    border: none;
+    font-size: 20px;
+    padding:8px;
+    border-radius: 5px;
+    background-color:yellow;
+    color: black;
+    position: absolute;
+    top: 20px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.recipe-details::-webkit-scrollbar{
+    width: 10px;
+}
+
+.recipe-details::-webkit-scrollbar-thumb{
+    background-color:rgb(224, 208, 208);
+    border-radius: 5px;
+    -webkit-border-radius:16px ;
+
+}
+
+body::-webkit-scrollbar{
+    width: 16px;
+}
+
+body::-webkit-scrollbar-thumb{
+    background-color: gray;
+   
+}
+
+body::-webkit-scrollbar-track{
+    background-color: yellowgreen;
+}
+/*Adding scroll bar to the recipe details popups*/
+/*Responsive case*/
+@media screen and (max-width:600px){
+    header nav{
+        flex-direction: column;
+    }
+    header nav form{
+        width: 80%;
+        margin-top: 20px;
+    }
+}
